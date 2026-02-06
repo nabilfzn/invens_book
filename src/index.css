@@ -170,12 +170,81 @@ h3 { font-size: 1.5rem; }
   h2 { font-size: 1.75rem !important; }
   h3 { font-size: 1.25rem !important; }
   
-  /* Navbar Mobile */
-  .nav-links {
-    display: none !important; /* Hide menu for now to prevent collision */
+  /* Navbar Mobile Utility */
+  .nav-links-desktop {
+    display: none !important;
+  }
+  .nav-links-mobile {
+      display: flex !important;
   }
   
   .hero-wrapper {
       min-height: auto;
   }
 }
+
+.nav-links-mobile {
+    display: none;
+}
+
+.nav-links-desktop {
+    display: flex;
+}
+
+
+/* Navbar Toggle Styles */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    padding: 8px;
+    z-index: 1001;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+    
+    .nav-links-mobile {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px !important;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        z-index: 1000;
+        padding: 40px;
+    }
+    
+    .nav-links-mobile.active {
+        right: 0;
+    }
+
+    .hero-content {
+        padding: 120px 0 60px 0 !important;
+        text-align: center !important;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .hero-content p {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        font-size: 1.1rem !important;
+    }
+
+    .hero-content div {
+        align-items: center !important;
+    }
+}
+

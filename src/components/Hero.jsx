@@ -6,7 +6,10 @@ const Hero = () => {
         <section className="hero-wrapper" style={{
             position: 'relative',
             overflow: 'hidden',
-            backgroundColor: '#000'
+            backgroundColor: '#000',
+            minHeight: '80vh',
+            display: 'flex',
+            alignItems: 'center'
         }}>
             {/* Background with advanced gradient overlay */}
             <div style={{
@@ -33,20 +36,18 @@ const Hero = () => {
             <div className="hero-content container fade-in" style={{
                 position: 'relative',
                 zIndex: 2,
-                padding: '181px 0',
-                textAlign: 'left'
+                width: '100%'
             }}>
                 <h1 style={{
-                    fontSize: '4.5rem',
                     marginBottom: '24px',
                     lineHeight: '1.1',
-                    letterSpacing: '-2px'
+                    letterSpacing: '-2px',
+                    fontWeight: '800'
                 }}>
                     Pemasangan <span style={{ color: 'var(--accent-purple)' }}>Dashcam</span><br />
                     Standar <span style={{ color: 'var(--accent-purple)' }}>Profesional</span>
                 </h1>
                 <p style={{
-                    fontSize: '1.25rem',
                     color: '#4B5563',
                     marginBottom: '48px',
                     maxWidth: '540px',
@@ -55,11 +56,16 @@ const Hero = () => {
                     Amankan perjalanan Anda dengan instalasi kelistrikan yang rapi dan terjamin. Tanpa antre, cukup pilih waktu yang sesuai untuk Anda.
                 </p>
 
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px' }}>
+                <div className="hero-actions" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <button
                         className="btn-primary"
-                        onClick={() => document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' })}
-                        style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingLeft: '40px', paddingRight: '40px' }}
+                        onClick={() => {
+                            const element = document.getElementById('reservation');
+                            if (element) {
+                                element.scrollIntoView({ behavior: 'smooth' });
+                            }
+                        }}
+                        style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingLeft: '40px', paddingRight: '40px', width: 'fit-content' }}
                     >
                         BUAT RESERVASI SEKARANG
                         <ArrowUpRight size={20} />

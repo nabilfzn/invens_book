@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -32,10 +34,16 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, [location]);
 
+    // Close menu when route changes
+    useEffect(() => {
+        setIsMenuOpen(false);
+    }, [location.pathname]);
+
     const handleNavClick = (target) => {
         if (target.startsWith('/')) {
             navigate(target);
         } else {
+            console.log('Scrolling to:', target);
             if (location.pathname === '/') {
                 const element = document.getElementById(target);
                 if (element) {
@@ -45,18 +53,20 @@ const Navbar = () => {
                 navigate(`/?scrollTo=${target}`);
             }
         }
+        setIsMenuOpen(false);
     };
 
-    const linkColor = isScrolled ? '#444' : (location.pathname === '/' ? '#ffffff' : '#444');
     const isHome = location.pathname === '/';
-    // Force white background if not on home, or if scrolled
-    const navBackground = !isHome || isScrolled ? 'rgba(255, 255, 255, 0.85)' : 'transparent';
-    const navShadow = !isHome || isScrolled ? '0 4px 6px -1px rgba(0, 0, 0, 0.1)' : 'none';
-    const navBorder = !isHome || isScrolled ? '1px solid rgba(0,0,0,0.05)' : 'none';
-    const navBackdrop = !isHome || isScrolled ? 'blur(12px)' : 'none';
+    const navBackground = !isHome || isScrolled || isMenuOpen ? 'rgba(255, 255, 255, 0.95)' : 'transparent';
+    const navShadow = !isHome || isScrolled || isMenuOpen ? '0 4px 12px -1px rgba(0, 0, 0, 0.08)' : 'none';
+    const effectiveLinkColor = !isHome || isScrolled || isMenuOpen ? '#1a1a1a' : '#ffffff';
 
-    // Adjust link color for non-home pages where bg is white
-    const effectiveLinkColor = !isHome ? '#444' : linkColor;
+    const menuItems = [
+        { label: 'Layanan', target: 'benefits' },
+        { label: 'Reservasi', target: 'reservation' },
+        { label: 'Lokasi', target: 'location' },
+        { label: 'Produk', target: '/products', isBold: true }
+    ];
 
     return (
         <nav style={{
@@ -65,17 +75,18 @@ const Navbar = () => {
             left: 0,
             width: '100%',
             zIndex: 1000,
-            transition: 'all 0.3s ease',
+            transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
             backgroundColor: navBackground,
-            backdropFilter: navBackdrop,
-            borderBottom: navBorder,
-            boxShadow: navShadow
+            backdropFilter: isHome && !isScrolled && !isMenuOpen ? 'none' : 'blur(12px)',
+            borderBottom: !isHome || isScrolled || isMenuOpen ? '1px solid rgba(0,0,0,0.05)' : 'none',
+            boxShadow: navShadow,
+            height: '72px'
         }}>
             <div className="container" style={{
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                height: '72px'
+                height: '100%'
             }}>
                 <div
                     className="nav-logo"
@@ -83,38 +94,50 @@ const Navbar = () => {
                     style={{
                         fontWeight: '800',
                         fontSize: '22px',
-                        color: !isHome || isScrolled ? '#1a1a1a' : '#ffffff',
+                        color: effectiveLinkColor,
                         letterSpacing: '-0.5px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '10px',
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        zIndex: 1002
                     }}
                 >
-                        PT INVENS
+                    PT INVENS
                 </div>
-                <ul className="nav-links" style={{ display: 'flex', listStyle: 'none', gap: '48px', margin: 0, padding: 0, alignItems: 'center' }}>
-                    {[
-                        { label: 'Layanan', target: 'benefits' },
-                        { label: 'Reservasi', target: 'reservation' },
-                        { label: 'Lokasi', target: 'location' },
-                        { label: 'Produk', target: '/products', isBold: true }
-                    ].map((item, index) => (
-                        <li key={index}>
+
+                {/* Hamburger Button */}
+                <button
+                    className="menu-toggle"
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    style={{ color: effectiveLinkColor }}
+                >
+                    {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                </button>
+
+                {/* Navigation Links */}
+                <ul className={`nav-links ${isMenuOpen ? 'nav-links-mobile active' : 'nav-links-desktop'}`} style={{
+                    listStyle: 'none',
+                    gap: isMenuOpen ? '32px' : '48px',
+                    margin: 0,
+                    padding: 0,
+                    alignItems: 'center'
+                }}>
+                    {menuItems.map((item, index) => (
+                        <li key={index} style={{ width: isMenuOpen ? '100%' : 'auto', textAlign: 'center' }}>
                             <a
                                 onClick={(e) => { e.preventDefault(); handleNavClick(item.target); }}
                                 href="#"
                                 style={{
                                     textDecoration: 'none',
-                                    color: effectiveLinkColor,
+                                    color: (isMenuOpen && window.innerWidth <= 768) ? '#111827' : effectiveLinkColor,
                                     fontWeight: item.isBold ? '700' : '500',
-                                    fontSize: item.isBold ? '15px' : '14px',
+                                    fontSize: isMenuOpen ? '18px' : '14px',
                                     transition: 'all 0.2s',
                                     letterSpacing: '0.2px',
-                                    cursor: 'pointer'
+                                    cursor: 'pointer',
+                                    display: 'block',
+                                    padding: isMenuOpen ? '12px 0' : '0'
                                 }}
                                 onMouseEnter={(e) => { e.target.style.color = 'var(--accent-purple)'; }}
-                                onMouseLeave={(e) => { e.target.style.color = effectiveLinkColor; }}
+                                onMouseLeave={(e) => { e.target.style.color = (isMenuOpen && window.innerWidth <= 768) ? '#111827' : effectiveLinkColor; }}
                             >
                                 {item.label}
                             </a>
