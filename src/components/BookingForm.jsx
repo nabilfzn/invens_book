@@ -15,13 +15,31 @@ const BookingForm = () => {
         wa: '',
         modelKamera: '',
         jenisPemasangan: '',
-        detailKendaraan: ''
+        snKamera: '',
+        snHardwire: ''
     });
     const [showReceipt, setShowReceipt] = useState(false);
 
     const handleInputChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
+
+    const timeSlots = (() => {
+        if (!formData.tanggal) return [];
+        const date = new Date(formData.tanggal);
+        const day = date.getDay();
+        const isWeekend = day === 0 || day === 6;
+
+        if (isWeekend) {
+            return ['09:00', '11:00', '13:00', '14:00'];
+        } else {
+            return [
+                '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+                '13:00', '13:30', '14:00', '14:30', '15:00', '15:30',
+                '16:00', '16:30', '17:00', '17:30'
+            ];
+        }
+    })();
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -76,7 +94,7 @@ const BookingForm = () => {
                                 </select>
                             </div>
 
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '32px' }}>
+                            <div className="form-grid" style={{ marginBottom: '32px' }}>
                                 <div>
                                     <label style={{ fontSize: '14px', fontWeight: '600', display: 'block', marginBottom: '8px' }}>Tanggal Pengerjaan <span style={{ color: 'red' }}>*</span></label>
                                     <input
@@ -97,10 +115,10 @@ const BookingForm = () => {
                                 </div>
                                 <div>
                                     <label style={{ fontSize: '14px', fontWeight: '600', display: 'block', marginBottom: '8px' }}>Waktu Kedatangan <span style={{ color: 'red' }}>*</span></label>
-                                    <input
-                                        type="time"
+                                    <select
                                         name="waktu"
                                         required
+                                        value={formData.waktu}
                                         onChange={handleInputChange}
                                         style={{
                                             backgroundColor: '#f9fafb',
@@ -109,9 +127,16 @@ const BookingForm = () => {
                                             fontSize: '15px',
                                             color: '#111827',
                                             borderRadius: '12px',
-                                            width: '100%'
+                                            width: '100%',
+                                            outline: 'none'
                                         }}
-                                    />
+                                        className="hover:border-purple-500 focus:border-purple-500"
+                                    >
+                                        <option value="">{formData.tanggal ? 'Pilih Jam...' : 'Pilih tanggal dulu'}</option>
+                                        {timeSlots.map(time => (
+                                            <option key={time} value={time}>{time.replace(':', '.')}</option>
+                                        ))}
+                                    </select>
                                 </div>
                             </div>
 
@@ -120,7 +145,7 @@ const BookingForm = () => {
                                     <Info size={18} color="var(--accent-purple)" />
                                     Informasi Kendaraan
                                 </h4>
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                                <div className="form-grid" style={{ gap: '20px' }}>
                                     <div style={{ gridColumn: '1 / -1' }}>
                                         <label style={{ fontSize: '13px', fontWeight: '600', display: 'block', marginBottom: '8px' }}>Merk & Model Mobil <span style={{ color: 'red' }}>*</span></label>
                                         <input type="text" name="merkMobil" placeholder="Cth: Toyota Innova Zenix" onChange={handleInputChange} style={{ backgroundColor: 'white' }} />
@@ -185,17 +210,20 @@ const BookingForm = () => {
                             {hasDashcam && (
                                 <div style={{ backgroundColor: '#fff', padding: '20px', borderRadius: '16px', marginBottom: '32px', border: '1px dashed #cbd5e1' }}>
                                     <label style={{ fontSize: '13px', fontWeight: '600', display: 'block', marginBottom: '12px' }}>Detail Unit (Jika ada)</label>
-                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+                                    <div className="form-grid" style={{ gap: '15px' }}>
                                         <input type="text" name="modelKamera" placeholder="Merk/Tipe Dashcam" onChange={handleInputChange} style={{ backgroundColor: '#f8fafc' }} />
                                         <input type="text" name="jenisPemasangan" placeholder="Hardwire / Socket?" onChange={handleInputChange} style={{ backgroundColor: '#f8fafc' }} />
                                     </div>
-                                    <textarea name="detailKendaraan" placeholder="Catatan khusus teknisi..." onChange={handleInputChange} style={{ marginTop: '15px', backgroundColor: '#f8fafc', minHeight: '80px' }}></textarea>
+                                    <div className="form-grid" style={{ gap: '15px', marginTop: '15px' }}>
+                                        <input type="text" name="snKamera" placeholder="Serial Number Kamera" onChange={handleInputChange} style={{ backgroundColor: '#f8fafc' }} />
+                                        <input type="text" name="snHardwire" placeholder="Serial Number Hardwire Kit" onChange={handleInputChange} style={{ backgroundColor: '#f8fafc' }} />
+                                    </div>
                                 </div>
                             )}
 
                             <div style={{ backgroundColor: '#f0f9ff', padding: '32px', borderRadius: '24px', marginTop: '20px', border: '1px solid #bae6fd' }}>
                                 <h4 style={{ marginBottom: '20px', fontSize: '18px', color: '#0369a1' }}>Konfirmasi Pesanan</h4>
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
+                                <div className="form-grid" style={{ gap: '20px', marginBottom: '20px' }}>
                                     <div>
                                         <label style={{ fontSize: '12px', color: '#0c4a6e', marginBottom: '4px', display: 'block' }}>Nama Lengkap</label>
                                         <input type="text" name="nama" required onChange={handleInputChange} style={{ backgroundColor: 'white', borderColor: '#bae6fd' }} />

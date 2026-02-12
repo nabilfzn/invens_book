@@ -7,7 +7,7 @@ const Hero = () => {
             position: 'relative',
             overflow: 'hidden',
             backgroundColor: '#000',
-            minHeight: '80vh',
+            minHeight: '100vh',
             display: 'flex',
             alignItems: 'center'
         }}>
@@ -36,7 +36,8 @@ const Hero = () => {
             <div className="hero-content container fade-in" style={{
                 position: 'relative',
                 zIndex: 2,
-                width: '100%'
+                width: '100%',
+                maxWidth: '650px'
             }}>
                 <h1 style={{
                     marginBottom: '24px',
@@ -56,7 +57,7 @@ const Hero = () => {
                     Amankan perjalanan Anda dengan instalasi kelistrikan yang rapi dan terjamin. Tanpa antre, cukup pilih waktu yang sesuai untuk Anda.
                 </p>
 
-                <div className="hero-actions" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div className="hero-actions" style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center' }}>
                     <button
                         className="btn-primary"
                         onClick={() => {

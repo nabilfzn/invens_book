@@ -67,9 +67,17 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
 }
 
-h1 { font-size: 3.5rem; }
+h1 { 
+    font-size: 4rem; 
+    line-height: 1.1;
+}
 h2 { font-size: 2.25rem; }
 h3 { font-size: 1.5rem; }
+
+.lead-text {
+    font-size: 1.25rem;
+    line-height: 1.7;
+}
 
 @media (max-width: 768px) {
   h1 { font-size: 2.5rem !important; }
@@ -132,11 +140,14 @@ h3 { font-size: 1.5rem; }
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-/* Responsive Grid Utilities */
-.booking-layout, .location-grid {
+.booking-layout, .location-grid, .form-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 40px;
+}
+
+.form-grid {
+    gap: 24px;
 }
 
 @media (min-width: 900px) {
@@ -145,6 +156,9 @@ h3 { font-size: 1.5rem; }
   }
   .location-grid {
     grid-template-columns: 1.5fr 1fr;
+  }
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -228,23 +242,40 @@ h3 { font-size: 1.5rem; }
     }
 
     .hero-content {
-        padding: 120px 0 60px 0 !important;
+        padding: 80px 0 40px 0 !important;
         text-align: center !important;
+        max-width: 100% !important;
+        margin: 0 auto;
     }
 
     .hero-content h1 {
-        font-size: 2.5rem !important;
+        font-size: 2rem !important;
         line-height: 1.2 !important;
+        margin-bottom: 20px !important;
+        letter-spacing: -1px !important;
     }
 
     .hero-content p {
         margin-left: auto !important;
         margin-right: auto !important;
-        font-size: 1.1rem !important;
+        font-size: 0.95rem !important;
+        margin-bottom: 32px !important;
+        line-height: 1.5 !important;
     }
 
-    .hero-content div {
-        align-items: center !important;
+    .hero-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-actions button {
+        width: auto !important;
+        padding: 12px 24px !important;
+        font-size: 14px !important;
+        justify-content: center;
     }
 }
 
